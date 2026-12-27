@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoElite Motors | Luxury & Performance Cars</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  /* ============ CSS VARIABLES & THEME ============ */
+  :root {
+    --primary: #e63946;
+    --primary-dark: #c1121f;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #1a1a1a;
+    --text-light: #666666;
+    --border: #e0e0e0;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --nav-bg: rgba(255, 255, 255, 0.95);
+  }
+
+  [data-theme="dark"] {
+    --bg: #121212;
+    --card-bg: #1e1e1e;
+    --text: #f1f1f1;
+    --text-light: #aaaaaa;
+    --border: #333333;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    --nav-bg: rgba(18, 18, 18, 0.95);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+  body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); transition: background 0.3s, color 0.3s; overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ============ LOADER ============ */
+  .loader { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 9999; transition: opacity 0.5s, visibility 0.5s; }
+  .loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-car { font-size: 3rem; color: var(--primary); animation: drive 1.5s infinite ease-in-out; }
+  @keyframes drive { 0%, 100% { transform: translateX(-20px); } 50% { transform: translateX(20px); } }
+
+  /* ============ NAVBAR ============ */
+  nav { position: fixed; top: 0; width: 100%; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; background: var(--nav-bg); backdrop-filter: blur(10px); z-index: 1000; transition: box-shadow 0.3s; }
+  nav.scrolled { box-shadow: var(--shadow); }
+  .logo { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 900; }
+  .logo span { color: var(--primary); }
+  .nav-links { display: flex; gap: 30px; }
+  .nav-links a { font-weight: 500; font-size: 0.95rem; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-actions { display: flex; gap: 15px; align-items: center; }
+  .nav-actions button { background: none; border: none; font-size: 1.2rem; color: var(--text); cursor: pointer; transition: transform 0.2s; }
+  .nav-actions button:hover { transform: scale(1.1); color: var(--primary); }
+  .menu-btn { display: none; }
+
+  /* ============ HERO ============ */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 100px 5% 50px; gap: 40px; position: relative; overflow: hidden; }
+  .hero-content { flex: 1; z-index: 2; }
+  .hero-tag { display: inline-block; background: rgba(230, 57, 70, 0.1); color: var(--primary); padding: 8px 16px; border-radius: 50px; font-weight: 600; font-size: 0.85rem; margin-bottom: 20px; }
+  .hero h1 { font-family: 'Orbitron', sans-serif; font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+  .hero h1 span { color: var(--primary); }
+  .hero p { color: var(--text-light); font-size: 1.1rem; line-height: 1.7; margin-bottom: 30px; max-width: 500px; }
+  .hero-btns { display: flex; gap: 15px; margin-bottom: 40px; }
+  .btn { padding: 14px 28px; border-radius: 8px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(230, 57, 70, 0.3); }
+  .btn-outline { border: 2px solid var(--primary); color: var(--primary); }
+  .btn-outline:hover { background: var(--primary); color: #fff; }
+  .hero-stats { display: flex; gap: 40px; }
+  .stat h3 { font-size: 2rem; font-family: 'Orbitron', sans-serif; color: var(--primary); }
+  .stat p { font-size: 0.9rem; color: var(--text-light); }
+  .hero-car { flex: 1; max-width: 600px; border-radius: 20px; box-shadow: var(--shadow); animation: float 6s ease-in-out infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+  /* ============ SECTIONS GENERAL ============ */
+  section { padding: 80px 5%; }
+  .section-title { text-align: center; margin-bottom: 50px; }
+  .section-title span { color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; }
+  .section-title h2 { font-family: 'Orbitron', sans-serif; font-size: 2.5rem; margin-top: 10px; }
+  .section-title h2 span { color: var(--primary); }
+
+  /* ============ CATEGORIES ============ */
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .cat-card { background: var(--card-bg); padding: 30px 20px; border-radius: 15px; text-align: center; box-shadow: var(--shadow); cursor: pointer; transition: all 0.3s; border: 1px solid var(--border); }
+  .cat-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+  .cat-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; }
+  .cat-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .cat-card p { font-size: 0.9rem; color: var(--text-light); }
+
+  /* ============ CARS ============ */
+  .search-box { max-width: 500px; margin: 0 auto 30px; position: relative; }
+  .search-box input { width: 100%; padding: 15px 20px; border-radius: 50px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text); font-size: 1rem; outline: none; }
+  .search-box input:focus { border-color: var(--primary); }
+  .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+  .filter-btn { padding: 10px 24px; border-radius: 50px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text); cursor: pointer; font-weight: 500; transition: all 0.3s; }
+  .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .cars-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+  .car-card { background: var(--card-bg); border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.3s; border: 1px solid var(--border); }
+  .car-card:hover { transform: translateY(-10px); }
+  .car-img { height: 220px; background-size: cover; background-position: center; position: relative; }
+  .car-badge { position: absolute; top: 15px; left: 15px; background: var(--primary); color: #fff; padding: 5px 12px; border-radius: 5px; font-size: 0.8rem; font-weight: 600; }
+  .car-info { padding: 25px; }
+  .car-info .brand { color: var(--primary); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
+  .car-info h3 { font-size: 1.3rem; margin: 5px 0 15px; }
+  .car-specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .spec { display: flex; flex-direction: column; }
+  .spec i { color: var(--primary); margin-bottom: 5px; font-size: 0.9rem; }
+  .spec strong { font-size: 0.95rem; }
+  .spec small { color: var(--text-light); font-size: 0.75rem; }
+  .car-footer { display: flex; justify-content: space-between; align-items: center; }
+  .price { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+  .price small { font-size: 0.8rem; color: var(--text-light); font-weight: 400; }
+  .view-btn { background: var(--text); color: var(--bg); border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s; display: flex; align-items: center; gap: 8px; }
+  .view-btn:hover { background: var(--primary); color: #fff; }
+
+  /* ============ SERVICES ============ */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+  .service-card { background: var(--card-bg); padding: 35px; border-radius: 15px; box-shadow: var(--shadow); border: 1px solid var(--border); transition: all 0.3s; }
+  .service-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+  .service-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+  .service-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+  .service-card p { color: var(--text-light); line-height: 1.6; }
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonials-wrap { max-width: 800px; margin: 0 auto; text-align: center; position: relative; }
+  .testimonial { display: none; animation: fadeIn 0.5s; }
+  .testimonial.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .testimonial i { font-size: 2rem; color: var(--primary); margin-bottom: 20px; }
+  .testimonial p { font-size: 1.2rem; line-height: 1.8; font-style: italic; margin-bottom: 30px; color: var(--text-light); }
+  .testimonial-author { display: flex; align-items: center; justify-content: center; gap: 15px; }
+  .author-img { width: 50px; height: 50px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .author-info { text-align: left; }
+  .author-info h4 { font-size: 1rem; }
+  .author-info small { color: var(--text-light); }
+  .test-dots { display: flex; justify-content: center; gap: 10px; margin-top: 30px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--border); cursor: pointer; transition: all 0.3s; }
+  .dot.active { background: var(--primary); width: 30px; border-radius: 10px; }
+
+  /* ============ BOOKING ============ */
+  .booking { background: var(--card-bg); border-radius: 20px; margin: 0 5%; padding: 60px 40px; box-shadow: var(--shadow); }
+  .booking-form { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-full { grid-column: 1 / -1; }
+  .form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-family: 'Poppins', sans-serif; outline: none; transition: border 0.3s; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
+  .submit-btn { width: 100%; padding: 16px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .submit-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+  .submit-btn:disabled { background: #cccccc; cursor: not-allowed; transform: none; }
+
+  /* ============ CONTACT & WEB3FORMS ============ */
+  .contact-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+  @media (min-width: 992px) { .contact-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .contact-info h3 { font-size: 1.8rem; margin-bottom: 15px; }
+  .contact-info > p { color: var(--text-light); line-height: 1.7; margin-bottom: 30px; }
+  .contact-item { display: flex; gap: 20px; margin-bottom: 25px; }
+  .contact-item i { width: 50px; height: 50px; background: rgba(230, 57, 70, 0.1); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .contact-item h4 { font-size: 1rem; margin-bottom: 5px; }
+  .contact-item p { color: var(--text-light); font-size: 0.95rem; }
+  .payment-badges { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 30px; }
+  .badge { padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
+  .badge.mtn { background: #ffcc00; color: #000; }
+  .badge.momo { background: #003366; color: #fff; }
+  .badge.vodafone { background: #e60000; color: #fff; }
+
+  /* Contact Form Card Styling */
+  .contact-form-card { background: var(--card-bg); padding: 35px; border-radius: 15px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 15px; border: 1px solid var(--border); }
+  .contact-form-card h3 { margin-bottom: 10px; font-size: 1.5rem; color: var(--text); }
+  .contact-form-card .form-group input, .contact-form-card .form-group textarea { width: 100%; padding: 14px 18px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; background: var(--bg); color: var(--text); transition: all 0.3s ease; }
+  .contact-form-card .form-group input:focus, .contact-form-card .form-group textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1); }
+
+  /* ============ FOOTER ============ */
+  footer { background: #111; color: #fff; padding: 60px 5% 20px; }
+  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+  .footer-col h4 { font-size: 1.2rem; margin-bottom: 20px; color: var(--primary); }
+  .footer-col p { color: #aaa; line-height: 1.7; margin-bottom: 15px; }
+  .footer-col a { display: block; color: #aaa; margin-bottom: 10px; transition: color 0.3s; }
+  .footer-col a:hover { color: var(--primary); }
+  .social-icons { display: flex; gap: 15px; margin-top: 20px; }
+  .social-icons a { width: 40px; height: 40px; background: #222; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; transition: all 0.3s; }
+  .social-icons a:hover { background: var(--primary); transform: translateY(-3px); }
+  .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #333; color: #777; font-size: 0.9rem; }
+  .footer-bottom span { color: var(--primary); }
+
+  /* ============ EXTRAS (WhatsApp, Top Btn, Modal) ============ */
+  .whatsapp-btn { position: fixed; bottom: 30px; left: 30px; width: 60px; height: 60px; background: #25D366; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); z-index: 999; transition: transform 0.3s; }
+  .whatsapp-btn:hover { transform: scale(1.1); }
+  .top-btn { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: var(--primary); color: #fff; border: none; border-radius: 50%; font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow); opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 999; }
+  .top-btn.show { opacity: 1; visibility: visible; }
+  .top-btn:hover { background: var(--primary-dark); transform: translateY(-3px); }
+  
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s; padding: 20px; }
+  .modal.active { opacity: 1; visibility: visible; }
+  .modal-content { background: var(--card-bg); width: 100%; max-width: 800px; border-radius: 15px; overflow: hidden; position: relative; max-height: 90vh; overflow-y: auto; }
+  .modal-close { position: absolute; top: 15px; right: 15px; width: 40px; height: 40px; background: rgba(0,0,0,0.5); color: #fff; border: none; border-radius: 50%; cursor: pointer; font-size: 1.2rem; z-index: 10; transition: background 0.3s; }
+  .modal-close:hover { background: var(--primary); }
+  .modal-img { height: 300px; background-size: cover; background-position: center; }
+  .modal-body { padding: 30px; }
+  .modal-specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 992px) {
+    .hero { flex-direction: column; text-align: center; padding-top: 120px; }
+    .hero p { margin: 0 auto 30px; }
+    .hero-btns { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-car { max-width: 100%; }
+    .modal-specs { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .nav-links { position: fixed; top: 70px; right: -100%; width: 70%; height: calc(100vh - 70px); background: var(--card-bg); flex-direction: column; padding: 40px; box-shadow: -5px 0 15px rgba(0,0,0,0.1); transition: right 0.3s; }
+    .nav-links.open { right: 0; }
+    .menu-btn { display: block; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader"><i class="fas fa-car-side loader-car"></i></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="logo">Auto<span style="color:blue">Koder</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#cars">Cars</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#booking">Book Test Drive</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme"><i class="fas fa-moon" id="themeIcon"></i></button>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-tag"><i class="fas fa-star"></i> PREMIUM DEALERSHIP 2027</span>
+    <h1>Drive Your <span><i>Dream Car</i></span> Today</h1>
+    <p>Discover an exclusive collection of luxury, sports, SUV, and electric vehicles. Experience unmatched performance, style, and innovation at AutoElite Motors.</p>
+    <div class="hero-btns">
+      <a href="#cars" class="btn btn-primary"><i class="fas fa-car"></i> Explore Cars</a>
+      <a href="#booking" class="btn btn-outline"><i class="fas fa-calendar"></i> Book Test Drive</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><h3 data-count="500">0</h3><p>Cars Sold</p></div>
+      <div class="stat"><h3 data-count="50">0</h3><p>Brands</p></div>
+      <div class="stat"><h3 data-count="15">0</h3><p>Years Experience</p></div>
+    </div>
+  </div>
+  <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900" alt="Luxury Car" class="hero-car">
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-title">
+    <span>Our Categories</span>
+    <h2>Choose Your <span>Style</span></h2>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="filterCars('suv')"><i class="fas fa-truck-monster"></i><h3>SUV</h3><p>Powerful & Spacious</p></div>
+    <div class="cat-card" onclick="filterCars('sedan')"><i class="fas fa-car-side"></i><h3>Sedan</h3><p>Elegant & Comfortable</p></div>
+    <div class="cat-card" onclick="filterCars('sports')"><i class="fas fa-flag-checkered"></i><h3>Sports</h3><p>Speed & Thrill</p></div>
+    <div class="cat-card" onclick="filterCars('electric')"><i class="fas fa-bolt"></i><h3>Electric</h3><p>Eco-Friendly Future</p></div>
+    <div class="cat-card" onclick="filterCars('luxury')"><i class="fas fa-gem"></i><h3>Luxury</h3><p>Premium Experience</p></div>
+  </div>
+</section>
+
+<!-- CARS -->
+<section id="cars">
+  <div class="section-title">
+    <span>Our Inventory</span>
+    <h2>Featured <span>Vehicles</span></h2>
+  </div>
+  <div class="search-box"><input type="text" id="searchInput" placeholder="🔍 Search by name or brand..." oninput="searchCars()"></div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCars('all',this)">All</button>
+    <button class="filter-btn" onclick="filterCars('suv',this)">SUV</button>
+    <button class="filter-btn" onclick="filterCars('sedan',this)">Sedan</button>
+    <button class="filter-btn" onclick="filterCars('sports',this)">Sports</button>
+    <button class="filter-btn" onclick="filterCars('electric',this)">Electric</button>
+    <button class="filter-btn" onclick="filterCars('luxury',this)">Luxury</button>
+  </div>
+  <div class="cars-grid" id="carsGrid"></div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-title">
+    <span>What We Offer</span>
+    <h2>Our Premium <span>Services</span></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><i class="fas fa-wrench"></i><h3>Expert Maintenance</h3><p>Certified technicians providing top-notch service for all vehicle brands.</p></div>
+    <div class="service-card"><i class="fas fa-hand-holding-usd"></i><h3>Flexible Financing</h3><p>Tailored loan plans with low interest rates to fit your budget perfectly.</p></div>
+    <div class="service-card"><i class="fas fa-shield-alt"></i><h3>Full Insurance</h3><p>Comprehensive insurance coverage to protect your valuable investment.</p></div>
+    <div class="service-card"><i class="fas fa-exchange-alt"></i><h3>Trade-In Program</h3><p>Get the best value for your old car when upgrading to a new model.</p></div>
+    <div class="service-card"><i class="fas fa-truck"></i><h3>Home Delivery</h3><p>We deliver your dream car right to your doorstep, anywhere in the country.</p></div>
+    <div class="service-card"><i class="fas fa-headset"></i><h3>24/7 Support</h3><p>Round-the-clock customer assistance for all your automotive needs.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-title">
+    <span>Testimonials</span>
+    <h2>What Our <span>Clients Say</span></h2>
+  </div>
+  <div class="testimonials-wrap">
+    <div class="testimonial active">
+      <i class="fas fa-quote-left"></i>
+      <p>"AutoElite made buying my dream BMW an unforgettable experience. The team was professional, transparent, and truly passionate about cars!"</p>
+      <div class="testimonial-author"><div class="author-img">KA</div><div class="author-info"><h4>Kwame Asante</h4><small>BMW Owner</small></div></div>
+    </div>
+    <div class="testimonial">
+      <i class="fas fa-quote-left"></i>
+      <p>"The financing options were flexible and the delivery was seamless. I couldn't be happier with my new Tesla. Highly recommended!"</p>
+      <div class="testimonial-author"><div class="author-img">AM</div><div class="author-info"><h4>Ama Mensah</h4><small>Tesla Owner</small></div></div>
+    </div>
+    <div class="testimonial">
+      <i class="fas fa-quote-left"></i>
+      <p>"From test drive to final purchase, every step was handled with care. The after-sales service is top-notch. Five stars!"</p>
+      <div class="testimonial-author"><div class="author-img">JO</div><div class="author-info"><h4>Joseph Owusu</h4><small>Mercedes Owner</small></div></div>
+    </div>
+    <div class="test-dots">
+      <span class="dot active" onclick="showTestimonial(0)"></span>
+      <span class="dot" onclick="showTestimonial(1)"></span>
+      <span class="dot" onclick="showTestimonial(2)"></span>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="section-title">
+    <span style="color:var(--primary);">Book Now</span>
+    <h2>Schedule Your <span>Test Drive</span></h2>
+  </div>
+  <form class="booking-form" onsubmit="submitBooking(event)">
+    <div class="form-row">
+      <div class="form-group"><label>Full Name</label><input type="text" required placeholder="John Doe"></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" required placeholder="+233 50 000 0000"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Email</label><input type="email" required placeholder="you@example.com"></div>
+      <div class="form-group"><label>Preferred Date</label><input type="date" required></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group form-full">
+        <label>Select Car</label>
+        <select required id="carSelect">
+          <option value="">-- Choose a vehicle --</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group form-full"><label>Additional Message</label><textarea placeholder="Tell us your preferences..." rows="3"></textarea></div>
+    </div>
+    <button type="submit" class="submit-btn"><i class="fas fa-calendar-check"></i> Confirm Booking</button>
+  </form>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-title">
+    <span>Get In Touch</span>
+    <h2>Contact <span>Us</span></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Let's Start a Conversation</h3>
+      <p>Have questions about our vehicles or services? Reach out to us through any of the channels below. Our team is ready to assist you.</p>
+      <div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><h4>Visit Our Showroom</h4><p>123 Auto Avenue, Kumasi, Ghana</p></div></div>
+      <div class="contact-item"><i class="fas fa-phone"></i><div><h4>Call Us Anytime</h4><p>+233 534 381 128</p></div></div>
+      <div class="contact-item"><i class="fas fa-envelope"></i><div><h4>Email Us</h4><p>joelKoder487@gmail.com</p></div></div>
+      <div class="payment-badges">
+        <div class="badge mtn"><i class="fas fa-mobile-alt"></i> MTN MoMo</div>
+        <div class="badge momo"><i class="fas fa-wallet"></i> MoMo Pay</div>
+        <div class="badge vodafone"><i class="fas fa-money-bill-wave"></i> Vodafone Cash</div>
+      </div>
+    </div>
+    
+    <!-- WEB3FORMS CONTACT FORM -->
+    <form id="contactForm" class="contact-form-card">
+      <h3>Send Us a Message</h3>
+      <input type="hidden" name="access_key" value="7bd907c4-4bfe-4df9-b5eb-53c2d3d91589" />
+      <input type="hidden" name="subject" value="New Contact Form Submission - AutoElite Motors" />
+      
+      <div class="form-group">
+        <input type="text" name="name" placeholder="Your Name" required />
+      </div>
+      <div class="form-group">
+        <input type="email" name="email" placeholder="Your Email" required />
+      </div>
+      <div class="form-group">
+        <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send Message</button>
+      <div id="formResult" style="margin-top: 15px; font-weight: 500; text-align: center;"></div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="logo" style="margin-bottom:15px;">Auto<span style="color:blue">Koder</span></div>
+      <p>Your trusted partner in luxury and performance automobiles. Driving dreams since 2010.</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="#home">Home</a><a href="#cars">Cars</a><a href="#services">Services</a><a href="#booking">Book Test Drive</a></div>
+    <div class="footer-col"><h4>Categories</h4><a href="#" onclick="filterCars('suv')">SUV</a><a href="#" onclick="filterCars('sedan')">Sedan</a><a href="#" onclick="filterCars('sports')">Sports</a><a href="#" onclick="filterCars('electric')">Electric</a><a href="#" onclick="filterCars('luxury')">Luxury</a></div>
+    <div class="footer-col"><h4>Contact</h4><p><i class="fas fa-phone"></i> +233 534 381 128</p><p><i class="fas fa-envelope"></i> joelkoder487@gmail.com</p><p><i class="fas fa-map-marker-alt"></i> Kumasi, Ghana</p></div>
+  </div>
+  <div class="footer-bottom">© 2026 <span>Auto<span style="color:blue">Koder</span> Motors</span>. All Rights Reserved. | Designed by <span>jTECH</span></div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/233534381128" class="whatsapp-btn" target="_blank" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<!-- BACK TO TOP -->
+<button class="top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- MODAL -->
+<div class="modal" id="carModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close modal"><i class="fas fa-times"></i></button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-body">
+      <span class="brand" id="modalBrand"></span>
+      <h2 id="modalName"></h2>
+      <p id="modalDesc" style="color:var(--text-light);line-height:1.7;margin:15px 0;"></p>
+      <div class="modal-specs" id="modalSpecs"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap: wrap; gap: 15px;">
+        <div class="price" id="modalPrice"></div>
+        <a href="#booking" class="btn btn-primary" onclick="closeModal()"><i class="fas fa-calendar"></i> Book Test Drive</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ CAR DATA ============
+const cars = [
+  {id:1,name:"BMW X7",brand:"BMW",category:"suv",price:"$95,000",fuel:"Petrol",speed:"250 km/h",trans:"Auto",seats:7,img:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600",badge:"NEW",desc:"The ultimate luxury SUV combining power, space, and cutting-edge technology for the modern family."},
+  {id:2,name:"Mercedes S-Class",brand:"Mercedes",category:"luxury",price:"$120,000",fuel:"Hybrid",speed:"250 km/h",trans:"Auto",seats:5,img:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600",badge:"LUXURY",desc:"The pinnacle of automotive luxury with unmatched comfort and sophisticated design."},
+  {id:3,name:"Tesla Model S",brand:"Tesla",category:"electric",price:"$89,000",fuel:"Electric",speed:"320 km/h",trans:"Auto",seats:5,img:"https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=600",badge:"ECO",desc:"Revolutionary electric performance with zero emissions and incredible range."},
+  {id:4,name:"Porsche 911",brand:"Porsche",category:"sports",price:"$150,000",fuel:"Petrol",speed:"330 km/h",trans:"Manual",seats:2,img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600",badge:"SPORT",desc:"Iconic sports car delivering pure driving pleasure and legendary performance."},
+  {id:5,name:"Toyota Camry",brand:"Toyota",category:"sedan",price:"$32,000",fuel:"Hybrid",speed:"210 km/h",trans:"Auto",seats:5,img:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=600",badge:"VALUE",desc:"Reliable, efficient, and comfortable — the perfect everyday sedan."},
+  {id:6,name:"Range Rover Sport",brand:"Land Rover",category:"suv",price:"$110,000",fuel:"Diesel",speed:"240 km/h",trans:"Auto",seats:5,img:"https://images.unsplash.com/photo-1519440308575-0e75fb5b2cde?w=600",badge:"PREMIUM",desc:"Commanding presence with off-road capability and luxurious refinement."},
+  {id:7,name:"Audi R8",brand:"Audi",category:"sports",price:"$180,000",fuel:"Petrol",speed:"330 km/h",trans:"Auto",seats:2,img:"https://images.unsplash.com/photo-1607853554439-0069ec06f5b8?w=600",badge:"EXOTIC",desc:"Supercar performance with everyday usability and stunning design."},
+  {id:8,name:"Lexus ES",brand:"Lexus",category:"sedan",price:"$45,000",fuel:"Hybrid",speed:"210 km/h",trans:"Auto",seats:5,img:"https://images.unsplash.com/photo-1549925245-f20a1bac6454?w=600",badge:"COMFORT",desc:"Refined luxury sedan with exceptional comfort and quiet performance."},
+  {id:9,name:"Ford Mustang",brand:"Ford",category:"sports",price:"$55,000",fuel:"Petrol",speed:"280 km/h",trans:"Manual",seats:4,img:"https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?w=600",badge:"MUSCLE",desc:"American muscle icon with roaring V8 power and timeless style."},
+  {id:10,name:"BMW iX",brand:"BMW",category:"electric",price:"$98,000",fuel:"Electric",speed:"250 km/h",trans:"Auto",seats:5,img:"https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600",badge:"ECO",desc:"All-electric luxury SUV with futuristic design and impressive range."},
+  {id:11,name:"Rolls Royce Ghost",brand:"Rolls Royce",category:"luxury",price:"$350,000",fuel:"Petrol",speed:"250 km/h",trans:"Auto",seats:5,img:"https://images.unsplash.com/photo-1631295868223-63265b40d9e4?w=600",badge:"ULTRA",desc:"The epitome of luxury motoring — handcrafted perfection in every detail."},
+  {id:12,name:"Honda CR-V",brand:"Honda",category:"suv",price:"$38,000",fuel:"Hybrid",speed:"200 km/h",trans:"Auto",seats:5,img:"https://images.unsplash.com/photo-1568844293986-ca9c5c1bc2e8?w=600",badge:"FAMILY",desc:"Versatile, reliable, and fuel-efficient SUV perfect for family adventures."}
+];
+
+// ============ RENDER CARS ============
+function renderCars(list){
+  const grid = document.getElementById('carsGrid');
+  if(list.length===0){grid.innerHTML='<p style="text-align:center;grid-column:1/-1;padding:40px;color:var(--text-light);">No cars found.</p>';return;}
+  grid.innerHTML = list.map(c=>`
+    <div class="car-card" data-cat="${c.category}">
+      <div class="car-img" style="background-image:url('${c.img}')"><span class="car-badge">${c.badge}</span></div>
+      <div class="car-info">
+        <span class="brand">${c.brand}</span>
+        <h3>${c.name}</h3>
+        <div class="car-specs">
+          <div class="spec"><i class="fas fa-gas-pump"></i><strong>${c.fuel}</strong><small>Fuel</small></div>
+          <div class="spec"><i class="fas fa-tachometer-alt"></i><strong>${c.speed}</strong><small>Top Speed</small></div>
+          <div class="spec"><i class="fas fa-cog"></i><strong>${c.trans}</strong><small>Trans</small></div>
+          <div class="spec"><i class="fas fa-user"></i><strong>${c.seats}</strong><small>Seats</small></div>
+        </div>
+        <div class="car-footer">
+          <div class="price">${c.price}<br><small>Starting from</small></div>
+          <button class="view-btn" onclick="openModal(${c.id})">View <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+renderCars(cars);
+
+// ============ FILTER ============
+function filterCars(cat, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  else document.querySelector(`.filter-btn[onclick*="${cat}"]`)?.classList.add('active');
+  const filtered = cat==='all' ? cars : cars.filter(c=>c.category===cat);
+  renderCars(filtered);
+  document.getElementById('cars').scrollIntoView({behavior:'smooth'});
+}
+
+// ============ SEARCH ============
+function searchCars(){
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = cars.filter(c=>c.name.toLowerCase().includes(q)||c.brand.toLowerCase().includes(q));
+  renderCars(filtered);
+}
+
+// ============ MODAL ============
+function openModal(id){
+  const c = cars.find(x=>x.id===id);
+  document.getElementById('modalImg').style.backgroundImage=`url('${c.img}')`;
+  document.getElementById('modalBrand').textContent=c.brand;
+  document.getElementById('modalName').textContent=c.name;
+  document.getElementById('modalDesc').textContent=c.desc;
+  document.getElementById('modalPrice').innerHTML=`${c.price}<br><small>Starting from</small>`;
+  document.getElementById('modalSpecs').innerHTML=`
+    <div class="spec"><i class="fas fa-gas-pump"></i><strong>${c.fuel}</strong><small>Fuel</small></div>
+    <div class="spec"><i class="fas fa-tachometer-alt"></i><strong>${c.speed}</strong><small>Top Speed</small></div>
+    <div class="spec"><i class="fas fa-cog"></i><strong>${c.trans}</strong><small>Transmission</small></div>
+    <div class="spec"><i class="fas fa-user"></i><strong>${c.seats}</strong><small>Seats</small></div>`;
+  document.getElementById('carModal').classList.add('active');
+  document.body.style.overflow = 'hidden'; // Prevent background scrolling
+}
+function closeModal(){
+  document.getElementById('carModal').classList.remove('active');
+  document.body.style.overflow = ''; // Restore scrolling
+}
+
+// ============ THEME ============
+function toggleTheme(){
+  const html = document.documentElement;
+  const icon = document.getElementById('themeIcon');
+  if(html.getAttribute('data-theme')==='dark'){
+    html.removeAttribute('data-theme');
+    icon.className='fas fa-moon';
+  } else {
+    html.setAttribute('data-theme','dark');
+    icon.className='fas fa-sun';
+  }
+}
+
+// ============ MENU ============
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+
+// ============ NAVBAR SCROLL ============
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+  document.getElementById('topBtn').classList.toggle('show',window.scrollY>500);
+});
+
+// ============ COUNTER ============
+function animateCounters(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target = +el.dataset.count;
+    let count = 0;
+    const step = target/60;
+    const timer = setInterval(()=>{
+      count+=step;
+      if(count>=target){count=target;clearInterval(timer);}
+      el.textContent = Math.floor(count)+'+';
+    },25);
+  });
+}
+
+// ============ TESTIMONIALS ============
+let tIndex = 0;
+function showTestimonial(i){
+  document.querySelectorAll('.testimonial').forEach((t,idx)=>t.classList.toggle('active',idx===i));
+  document.querySelectorAll('.dot').forEach((d,idx)=>d.classList.toggle('active',idx===i));
+  tIndex = i;
+}
+setInterval(()=>{tIndex=(tIndex+1)%3;showTestimonial(tIndex);},5000);
+
+// ============ BOOKING ============
+function populateCarSelect(){
+  const sel = document.getElementById('carSelect');
+  cars.forEach(c=>{const o=document.createElement('option');o.value=c.name;o.textContent=`${c.brand} ${c.name} — ${c.price}`;sel.appendChild(o);});
+}
+populateCarSelect();
+
+function submitBooking(e){
+  e.preventDefault();
+  alert('✅ Booking Confirmed!\n\nThank you! Our team will contact you shortly to confirm your test drive.\n\n— AutoElite Motors');
+  e.target.reset();
+}
+
+// ============ CONTACT FORM (Web3Forms) ============
+const contactForm = document.getElementById("contactForm");
+const formResult = document.getElementById("formResult");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const submitBtn = contactForm.querySelector("button[type='submit']");
+    const originalText = submitBtn.textContent;
+    
+    // Show loading state
+    formResult.innerHTML = "<i class='fas fa-spinner fa-spin'></i> Sending...";
+    formResult.style.color = "var(--primary)";
+    submitBtn.disabled = true;
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: new FormData(contactForm),
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        formResult.innerHTML = "<i class='fas fa-check-circle'></i> Message Sent Successfully!";
+        formResult.style.color = "#28a745"; // Green for success
+        contactForm.reset();
+      } else {
+        formResult.innerHTML = "<i class='fas fa-exclamation-circle'></i> Error: " + (data.message || "Something went wrong.");
+        formResult.style.color = "#dc3545"; // Red for error
+      }
+    } catch (error) {
+      formResult.innerHTML = "<i class='fas fa-exclamation-circle'></i> Network error. Please try again.";
+      formResult.style.color = "#dc3545";
+    } finally {
+      // Reset button state
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  });
+}
+
+// ============ LOADER ============
+window.addEventListener('load',()=>{
+  setTimeout(()=>{document.getElementById('loader').classList.add('hidden');animateCounters();},1000);
+});
+
+// Close modal on outside click
+document.getElementById('carModal').addEventListener('click',e=>{if(e.target.id==='carModal')closeModal();});
+</script>
+</body>
+</html>
